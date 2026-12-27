@@ -13,7 +13,7 @@ breaking change to any of those bumps the major version.
 
 Nothing yet.
 
-## [1.1.0]
+## [1.1.0] - 2026-12-27
 
 ### Added
 
@@ -64,5 +64,6 @@ The first release of Code Logins, for Windows 10 and 11.
 - An update is accepted only when it was signed for the exact version it announces, so an old release
   can't be passed off as a new one.
 
-[Unreleased]: https://github.com/CarllosEduardo07/code-logins/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/CarllosEduardo07/code-logins/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/CarllosEduardo07/code-logins/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/CarllosEduardo07/code-logins/releases/tag/v1.0.0
