@@ -1,0 +1,10 @@
+# LF everywhere, on every OS: scripts/release.mjs matches text across lines, and
+# claude_launcher.sh is compiled into the app byte for byte.
+* text=auto eol=lf
+
+*.bmp binary
+*.icns binary
+*.ico binary
+*.jpg binary
+*.png binary
+*.woff2 binary

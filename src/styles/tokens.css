@@ -1,0 +1,79 @@
+/* Colours for the main window, light by default and dark by system or choice.
+   .k1 to .k5 are the account colours: --a fills, --fg draws lines. */
+:root {
+  color-scheme: light;
+  --ground: #eef0f4;
+  --panel: #fff;
+  --line: #d9dde6;
+  --ink: #15171e;
+  --mute: #585e70;
+  --soft: #e4e7ee;
+  --warn: #955400;
+  --bad: #b42318;
+  --warnbg: #fdf0da;
+  --badbg: #fdeae7;
+  --tint: 17%;
+  --on: #18794e;
+  --c1: #2459f5;
+  --c2: #0c7f70;
+  --c3: #8e3bc9;
+  --c4: #c42f6d;
+  --c5: #4b5363;
+  --f1: var(--c1);
+  --f2: var(--c2);
+  --f3: var(--c3);
+  --f4: var(--c4);
+  --f5: var(--c5);
+  --shadow: 0 30px 70px -20px #0f1c2c66, 0 6px 18px -8px #0f1c2c40;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ground: #14161c;
+    --panel: #1d2028;
+    --line: #313541;
+    --ink: #f1f2f6;
+    --mute: #a7adbd;
+    --soft: #2a2e39;
+    --warn: #f3b64f;
+    --bad: #ff9384;
+    --warnbg: #3a2c12;
+    --badbg: #421d19;
+    --tint: 34%;
+    --f1: #6c8cff;
+    --f2: #1fa58f;
+    --f3: #a463e6;
+    --f4: #e0609f;
+    --f5: #8a93a3;
+    --shadow: 0 30px 70px -20px #000c, 0 6px 18px -8px #0008;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #14161c;
+  --panel: #1d2028;
+  --line: #313541;
+  --ink: #f1f2f6;
+  --mute: #a7adbd;
+  --soft: #2a2e39;
+  --warn: #f3b64f;
+  --bad: #ff9384;
+  --warnbg: #3a2c12;
+  --badbg: #421d19;
+  --tint: 34%;
+  --f1: #6c8cff;
+  --f2: #1fa58f;
+  --f3: #a463e6;
+  --f4: #e0609f;
+  --f5: #8a93a3;
+  --shadow: 0 30px 70px -20px #000c, 0 6px 18px -8px #0008;
+}
+
+.k1 { --a: var(--c1); --fg: var(--f1); }
+.k2 { --a: var(--c2); --fg: var(--f2); }
+.k3 { --a: var(--c3); --fg: var(--f3); }
+.k4 { --a: var(--c4); --fg: var(--f4); }
+.k5 { --a: var(--c5); --fg: var(--f5); }

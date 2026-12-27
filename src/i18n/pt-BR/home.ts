@@ -1,0 +1,253 @@
+import { PRODUCT } from "@/lib/product";
+import type { Standing } from "@/lib/headline";
+import type { Messages } from "../en";
+import { atText, common, ofClock } from "./common";
+
+const standing = (name: string, s: Standing): string => {
+  switch (s.kind) {
+    case "credits":
+      return `${name} está usando créditos pagos`;
+    case "low":
+      return `${name} está quase no fim`;
+    case "empty":
+      return `${name} está esgotada`;
+    case "percent":
+      return s.mode === "used" ? `${name} já usou ${s.n}%` : `${name} tem ${s.n}% restante`;
+  }
+};
+
+const ends = (days: number) => (days <= 0 ? "expira hoje" : days === 1 ? "expira amanhã" : `expira em ${days} dias`);
+
+export const headline: Messages["headline"] = {
+  moving: (name, seconds) =>
+    `Trocando para ${name} ${seconds > 90 ? `em ${Math.ceil(seconds / 60)} minutos` : seconds > 0 ? `em ${seconds} segundo${seconds === 1 ? "" : "s"}` : "agora"}`,
+  whyMoving: (name, s) => `${standing(name, s)}. Suas conversas abertas continuam.`,
+  movingNow: (name) => `Trocando para ${name}`,
+  movingNowText: "Leva alguns segundos. Suas conversas abertas continuam.",
+  limited: "O Claude está limitando as consultas de uso agora",
+  limitedText: `O ${PRODUCT} tenta de novo sozinho, e a troca automática espera até ter números novos.`,
+  offline: "Não foi possível falar com o Claude agora",
+  offlineText: `O ${PRODUCT} continua tentando, e a troca automática espera até ter números novos.`,
+  numbersFrom: (at) => `A última leitura foi ${common.time.when(at)}.`,
+  noneInUse: "Nenhuma das suas contas está em uso",
+  noneInUseText: "O Claude Code está desconectado ou usa uma conta que não está aqui. Escolha uma abaixo para usar.",
+  signedOutText: "É a conta em uso. Entre de novo e tudo continua. Leva um minuto.",
+  mismatchText: (name) => `Deveria ser ${name}, mas o login é de outra conta. Troque para a conta que você quer e tudo se acerta.`,
+  restart: "Reiniciar agora",
+  accountsEmpty: (until) => (until ? `Suas contas estão esgotadas até ${until}` : "Suas contas estão esgotadas"),
+  pausedHas: (name, amount) => `${name} está pausada, mas tem ${amount}.`,
+  orWait: (name, wait) => `Ou espere: ${name} renova em ${wait}.`,
+  use: (name) => `Usar ${name}`,
+  isEmpty: (name) => `${name} está esgotada`,
+  bestToMoveTo: (name) => `${name} é a melhor opção para trocar.`,
+  allEmpty: (until) => (until ? `Tudo esgotado até ${until}` : "Tudo esgotado por enquanto"),
+  resetsFirst: (name, wait) => `${name} renova primeiro, em ${wait}.`,
+  willMoveYou: "A troca automática vai levar você para lá.",
+  noResetSoon: "Nada renova nas próximas 12 horas. Adicione uma conta para continuar.",
+  signInEnds: (name, days) => `O login de ${name} ${ends(days)}`,
+  freshSignIn: "O Claude pede um novo login a cada poucas semanas. Leva um minuto.",
+  renewSignIn: "Renovar login",
+  takesOver: (name) => `${name} assume agora`,
+  costsPerUse: (name, next) => `${name} é paga por uso, e ${next} ainda tem espaço no plano.`,
+  onCredits: (name) => `${name} está usando créditos pagos agora`,
+  payingPerUse: (name) => `Você está pagando por uso em ${name}`,
+  partOfPlan: (name, amount) => `${name} ainda tem ${amount}, e isso já faz parte do plano.`,
+  autoPaused: (until) => `A troca automática está pausada até ${until}.`,
+  unsure: {
+    noReading: "O Claude ainda não enviou o uso desta conta, então não há estimativa.",
+    idle: "Você usou pouco nas últimas horas, então não há estimativa. Ela volta conforme você trabalha.",
+    credits: "O plano está esgotado, então o uso extra é pago com os créditos.",
+    thin: "Ainda há pouco uso para dizer quanto isso dura. A estimativa aparece após cerca de 15 minutos de trabalho.",
+  },
+  youreOn: (name, amount) => (amount ? `Você está em ${name}, ${amount}` : `Você está em ${name}`),
+  turnOnAuto: "Ativar troca automática",
+  byAverage: "Esta estimativa usa sua média desde a última renovação.",
+  coveredUntil: (clock) => `Você tem uso garantido até cerca ${ofClock(clock)}`,
+  addToGoOn: (hasPaused) => `Adicione uma conta${hasPaused ? " ou retome uma pausada" : ""} para continuar depois disso.`,
+  soTakesOver: (name, s, next) => `${standing(name, s)}, então ${next} assume agora.`,
+  carriesYou: (name, until, next) => `${name} dura até cerca ${ofClock(until)}, depois ${next} assume.`,
+  onlyCosts: (name) => `${name} não tem limite. Só custa dinheiro.`,
+  lastsThatLong: (name) => `${name} dá conta sozinha até lá.`,
+  covered: "Você tem uso garantido pelas próximas 12 horas",
+  coveredAtLeast: (clock) => `Você tem uso garantido pelo menos até ${clock}`,
+  runsOut: (name, clock) => `${name} acaba por volta ${ofClock(clock)}`,
+  lasts: (name) => `${name} dura as próximas 12 horas`,
+  autoOff: "A troca automática está desativada.",
+};
+
+export const home: Messages["home"] = {
+  yourAccounts: "Suas contas",
+  otherAccounts: "Suas outras contas",
+  readingUse: "Lendo seu uso recente…",
+  lonely: "Com uma conta só, você espera toda vez que ela se esgota. Uma segunda cobre esse intervalo.",
+
+  relay: {
+    label: "Suas próximas 12 horas",
+    addToFill: "Adicione uma conta para preencher",
+    signedOut: "desconectada",
+    onCredits: "com créditos pagos",
+    noUsage: "ainda sem dados de uso",
+    tooLittle: (amount) => `${amount}, pouco uso para estimar`,
+    lastsPast: (clock) => `passa ${ofClock(clock)}`,
+    forNow: "por enquanto",
+    until: (clock) => `até cerca ${ofClock(clock)}`,
+    span: (from, to) => `${from} a ${to}`,
+    block: (name, from, until) => `${name}, a partir de ${from}, ${until}`,
+  },
+
+  hero: {
+    inUse: (name) => `${name}, em uso agora`,
+    status: (signedOut, age) => `${signedOut ? "Desconectada" : "Em uso agora"}${age ? `, atualizado há ${age}` : ""}`,
+    details: (name) => `${name}, detalhes`,
+    noUsage: "ainda sem dados de uso",
+    plan: (limit, mode) => {
+      const word = mode === "left" ? "restante" : "usado";
+      if (limit.kind === "week") return `${word} esta semana`;
+      return limit.kind === "model" ? `${word} do ${limit.name} esta semana` : `${word} do limite de 5 horas`;
+    },
+    creditsSpent: "gastos em créditos, sem limite",
+    spent: "gastos este mês, sem limite",
+    creditsLeft: "restantes em créditos, plano esgotado",
+    creditLeft: "de crédito restante",
+    leftOf: (limit) => `restantes de ${limit} este mês`,
+    limited: `O Claude está limitando as consultas. O ${PRODUCT} tenta de novo sozinho.`,
+    noChart: "O gráfico começa depois da primeira consulta.",
+  },
+
+  chart: {
+    full: "Cheio",
+    limit: "Limite",
+    now: (amount) => `Agora ${amount}`,
+    tag: (amount, old) => `${old ? "Última leitura" : "Agora"}, ${amount}`,
+    resets: (when) => `Renova ${atText(when)}`,
+    started: (when) => `Início: ${when}`,
+    inWait: (wait) => `, em ${wait}`,
+  },
+
+  check: {
+    now: "Verificar agora",
+    again: "Verificar os números de novo",
+    last: (age) => `Verificar os números de novo. Última verificação: ${age}`,
+    waitFor: (seconds) => `Você pode verificar de novo em ${seconds} segundo${seconds === 1 ? "" : "s"}`,
+    stillLatest: "Os números foram verificados há pouco, então ainda são os mais recentes.",
+    failed: "Não foi possível verificar agora.",
+  },
+
+  row: {
+    signInEnds: (days) => `O login ${ends(days)}`,
+    forFolders: "Mantida para as pastas vinculadas",
+    skipped: "Fora da troca automática",
+    limited: "O Claude está limitando as consultas, tentando de novo",
+    payingAsYouGo: "Plano esgotado, pago por uso",
+    creditsLeft: (amount) => `Plano esgotado, ${amount} restantes em créditos`,
+    spentThisMonth: "Gastos este mês, sem limite",
+    spentSoFar: "Gastos até agora, sem limite definido",
+    whenOthersEmpty: "Usada quando as outras se esgotam",
+    leftOfCompany: (limit) => `Restantes de ${limit}, plano da empresa`,
+    limits: { fiveHour: "Limite de 5 horas", week: "Esta semana" },
+    startsAgain: (when) => `Recomeça ${atText(when)}`,
+    spent: "gastos",
+    left: "restantes",
+    linked: "Vinculada",
+    details: ", detalhes",
+    signInTo: (name) => `Entrar em ${name}`,
+    renewFor: (name) => `Renovar login de ${name}`,
+    switching: "Trocando…",
+  },
+
+  sheet: {
+    apiKey: "Chave de API",
+    noUsage: "Ainda sem dados de uso. Os limites aparecem depois da primeira consulta.",
+    limits: { fiveHour: "Limite de 5 horas", week: "Limite semanal" },
+    modelLimit: (name) => `${name}, semanal`,
+    evenly: "Onde você estaria se usasse em ritmo constante",
+    noNumber: "O Claude ainda não enviou um número para este limite.",
+    fiveHourUnused: "Ainda não usado. As 5 horas começam quando você usar.",
+    resetsAt: (when, wait) => (wait ? `${when}, em ${wait}.` : `${when}.`),
+    othersStillWork: "Quando se esgota, os outros modelos continuam funcionando.",
+    paceEmpty: (at) => `Nesse ritmo, se esgota ${at ? common.time.when(at) : "antes disso"}.`,
+    tooFast: "Uso acima do ritmo que a semana permite.",
+    goodPace: "Bom ritmo para a semana.",
+    noFiveHour: "Este plano não tem limite de 5 horas.",
+    signInGood: (days) => `Válido por mais ${common.time.days(days)}`,
+    signInEnding: (days) => `Seu login ${ends(days)}. Entrar de novo leva um minuto.`,
+    ended: "Este login expirou",
+    mismatchText: "O login que o Claude Code usa agora é de outra conta. Troque para a conta que você quer e tudo se acerta.",
+    credits: "Créditos pagos",
+    creditsText: (spent, of) => `${spent} gastos${of ? ` de ${of}` : " este mês, sem limite"}. Só são usados quando o plano se esgota.`,
+    startsAgain: (when) => `Recomeça ${atText(when)}.`,
+    notChecked: "Ainda não verificado",
+    seeUsage: "Ver o uso",
+    signIn: "Login",
+    signInAgain: "Entrar de novo",
+    letAuto: "Usar esta conta na troca automática",
+    auto: {
+      inUse: "A conta em uso está sempre disponível.",
+      paused: "Pausada. A troca automática a ignora.",
+      ended: "A troca automática a ignora até você entrar de novo.",
+      apiKey: "Usada só quando as outras se esgotam.",
+      on: "A troca automática pode usá-la.",
+    },
+    nameAndColour: "Nome e cor",
+    colour: "Cor",
+    colours: { blue: "Azul", green: "Verde", purple: "Roxo", pink: "Rosa", grey: "Cinza" },
+    place: "Posição na lista",
+    placeOf: (n, total) => `Número ${n} de ${total}`,
+    moveUp: "Subir",
+    moveDown: "Descer",
+    removeAsk: (name) => `Remover ${name}?`,
+    removeText: `O ${PRODUCT} esquece este login. A conta do Claude em si não muda, e você pode adicioná-la de novo depois.`,
+    keep: "Manter",
+    removeForGood: "Remover de vez",
+    remove: "Remover",
+    switchFirst: "Troque para outra conta antes de remover esta.",
+  },
+
+  failed: {
+    rename: "Não foi possível renomear esta conta.",
+    colour: "Não foi possível mudar a cor.",
+    remove: "Não foi possível remover esta conta.",
+  },
+
+  spending: {
+    title: (amount, estimate) => `${estimate ? "Cerca de " : ""}${amount} gastos este mês`,
+    noLimit: "Nenhum limite definido, então nunca se esgota.",
+    creditLeft: (amount) => `Restam ${amount} de crédito.`,
+    leftOfYours: (left, limit) => `Restam ${left} do seu limite de ${limit}.`,
+    leftOfCompany: (left, limit) => `Restam ${left} do limite de ${limit}.`,
+    companyLimit: "Sua empresa define este limite. Aqui não há limite de 5 horas nem semanal.",
+    companyPays: "Sua empresa paga esta conta por uso. Aqui não há limite de 5 horas nem semanal.",
+    perDay: (total) => `Gastos por dia, ${total} no total`,
+    today: "Hoje",
+    recent: (today, week) => `Hoje: ${today}. Últimos 7 dias: ${week}.`,
+    mostOn: "Onde foi a maior parte",
+    stopAfter: "Parar de usar depois de, por mês",
+    noLimitHint: "Sem limite",
+    bought: "Crédito que você comprou",
+    notSet: "Não definido",
+    boughtText: "O Claude não informa esse número a aplicativos. Copie-o da página de cobrança do Claude Console; o que você gastar a partir daí é descontado.",
+    typedOn: (day) => `Você informou em ${day}.`,
+    save: "Salvar",
+    saving: "Salvando…",
+    exact: "Estes números são exatos",
+    exactText: (hint) => `Lidos da fatura da sua organização com a chave de administrador${hint ? ` terminada em ${hint}` : ""}.`,
+    estimates: "Estes números são estimativas",
+    noNumbers: "Ainda sem números",
+    estimatesText: (since) =>
+      `Contados pelo Claude Code neste computador${since ? ` desde ${since}` : ""}. O uso anterior ou em outros computadores não entra. Adicione uma chave de administrador para ver a fatura exata.`,
+    adminKey: "Chave de administrador",
+    adminKeyText: "Crie a chave no Claude Console, em Settings, Admin keys. Ela só é usada para ler sua fatura.",
+    cancel: "Cancelar",
+    checking: "Verificando…",
+    saveKey: "Salvar chave",
+    removeKey: "Remover chave",
+    addKey: "Adicionar chave de administrador",
+    checkAgain: "Verificar gastos de novo",
+    checked: (at) => `Gastos verificados ${common.time.when(at)}`,
+    badAmount: "Digite um valor como 50 ou 200,00, ou deixe vazio para não ter limite.",
+    cantSaveLimits: "Não foi possível salvar os limites.",
+    cantSaveKey: "Não foi possível salvar a chave.",
+    cantRemoveKey: "Não foi possível remover a chave.",
+    cantCheck: "Não foi possível verificar os gastos.",
+  },
+};
