@@ -167,6 +167,8 @@ function AppContent() {
   /** The account being signed in to again, while the dialog is about that. */
   const [renewing, setRenewing] = useState<number | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  /** Settings was opened to show the order of the accounts. */
+  const [atOrder, setAtOrder] = useState(false);
   const [historyFocus, setHistoryFocus] = useState<{ accountNumber: number; nonce: number } | null>(null);
   /** First run goes on past the first account, until its steps are done or skipped. */
   const [guided, setGuided] = useState(false);
@@ -408,14 +410,23 @@ function AppContent() {
     [accountsNow, runEdit, toast, t],
   );
 
+  /** Resolves to whether the new order was saved; a failure is said here. */
   const handleReorder = useCallback(
-    (order: number[]) => {
-      runEdit(() => reorderAccounts(order)).catch((err: unknown) => {
-        toast.show({ message: errorText(err, t.app.failed.reorder) });
-      });
-    },
+    (order: number[]) =>
+      runEdit(() => reorderAccounts(order)).then(
+        () => true,
+        (err: unknown) => {
+          toast.show({ message: errorText(err, t.app.failed.reorder) });
+          return false;
+        },
+      ),
     [runEdit, toast, t],
   );
+  const openOrder = useCallback(() => {
+    setAtOrder(true);
+    setScreen("settings");
+  }, []);
+  const arrivedAtOrder = useCallback(() => setAtOrder(false), []);
 
   // The ONLY call site for `wakeEnvironment` — it boots a Linux VM, so only an explicit click reaches it.
   const handleWake = useCallback((envId: string) => {
@@ -505,6 +516,7 @@ function AppContent() {
       if (NEEDS_ACCOUNT.includes(item.id) && !hasAccounts) continue;
       list.push({ id: `go-${item.id}`, group: "go", icon: item.icon, label: palette.goTo(nav[item.id]), run: () => setScreen(item.id) });
     }
+    if (accountsNow.length > 1) list.push({ id: "go-order", group: "go", icon: "order", label: palette.goTo(t.settings.order.title), run: openOrder });
     for (const account of accountsNow) {
       list.push({
         id: `details-${account.number}`,
@@ -536,7 +548,7 @@ function AppContent() {
     action("theme-system", "sun", palette.system, () => theme.setTheme("system"));
     action("quit", "x", t.common.quit, () => void quitApp().catch(() => {}));
     return list;
-  }, [accountsNow, hasAccounts, mutationInFlight, prefs, handleUse, phaseKind, setAutoSwitch, hold, resume, retry, handleAddAccount, handleInteractiveLogin, openAdd, theme, t]);
+  }, [accountsNow, hasAccounts, mutationInFlight, prefs, handleUse, phaseKind, setAutoSwitch, hold, resume, retry, handleAddAccount, handleInteractiveLogin, openAdd, openOrder, theme, t]);
 
   // Any place reporting a Claude Code sign-in means there is one. `undefined`
   // is "couldn't tell" and must not read as "no".
@@ -570,6 +582,9 @@ function AppContent() {
         onWake={handleWake}
         pendingWake={pendingWake}
         wakeError={wakeError}
+        onReorder={handleReorder}
+        atOrder={atOrder}
+        onAtOrder={arrivedAtOrder}
       />
     );
   } else if (!settled && !displaySnapshot && error === null) {
@@ -633,6 +648,7 @@ function AppContent() {
         errors={errors}
         actions={{
           add: () => openAdd(),
+          order: openOrder,
           open: setSheet,
           switchTo: handleUse,
           signIn: handleRelogin,
@@ -726,7 +742,7 @@ function AppContent() {
           onRename={(name) => (sheet === null ? Promise.resolve() : handleRename(sheet, name))}
           onColour={(colour) => (sheet === null ? Promise.resolve() : handleColour(sheet, colour))}
           onRemove={() => (sheet === null ? Promise.resolve() : handleRemove(sheet))}
-          onMove={(direction) => sheet !== null && handleReorder(moveInOrder(accountsNow, sheet, direction))}
+          onMove={(direction) => sheet !== null && void handleReorder(moveInOrder(accountsNow, sheet, direction))}
           onHistory={() => sheet !== null && openHistoryFor(sheet)}
         />
         <AddAccountDialog

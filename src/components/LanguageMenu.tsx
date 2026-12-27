@@ -6,7 +6,7 @@ import Icon from "./Icon";
 
 const LANGUAGES: LanguageSetting[] = ["system", "en", "pt-BR"];
 
-/** The globe in the nav bar. Arrow keys move, Esc closes the menu and only the menu. */
+/** The 文A button in the nav bar. Arrow keys move, Esc closes the menu and only the menu. */
 export default function LanguageMenu({ value, disabled, onChange }: { value: LanguageSetting; disabled: boolean; onChange: (language: LanguageSetting) => void }) {
   const t = useT();
   const [open, setOpen] = useState(false);
@@ -61,7 +61,7 @@ export default function LanguageMenu({ value, disabled, onChange }: { value: Lan
         disabled={disabled}
         onClick={() => setOpen(!open)}
       >
-        <Icon name="globe" />
+        <Icon name="language" />
       </button>
       {open && (
         <div className="lang-menu" role="menu" aria-label={label}>

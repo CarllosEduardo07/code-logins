@@ -1,6 +1,6 @@
 [package]
 name = "code-logins"
-version = "1.0.0"
+version = "1.1.0"
 # Kept byte-identical to package.json's `description` and tauri.conf.json's
 # `bundle.shortDescription`. Tauri falls back to these Cargo fields when the
 # bundle config omits them, and they surface in the deb/RPM metadata, so drift

@@ -9,7 +9,7 @@ describe("main-window daemon state", () => {
     expect(daemonPhaseLabel({ kind: "disabled" }, "most-headroom")).toBe("Off. You choose when to switch.");
     expect(daemonPhaseLabel({ kind: "paused", until: "2026-07-29T12:00:00Z" }, "most-headroom"))
       .toBe("Paused for now");
-    expect(daemonPhaseLabel({ kind: "monitoring" }, "next-available")).toBe("On. Picks the next one in your list.");
+    expect(daemonPhaseLabel({ kind: "monitoring" }, "next-available")).toBe("On. Picks the first available in your list.");
     expect(daemonPhaseLabel({ kind: "recoveryRequired", detail: "repair needed" }, "most-headroom"))
       .toBe("Needs a restart");
   });

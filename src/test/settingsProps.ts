@@ -11,5 +11,8 @@ export function settingsProps() {
     onWake: () => {},
     pendingWake: null,
     wakeError: null,
+    onReorder: async () => true,
+    atOrder: false,
+    onAtOrder: () => {},
   };
 }

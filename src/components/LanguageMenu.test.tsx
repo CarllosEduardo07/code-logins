@@ -75,7 +75,7 @@ describe("LanguageMenu", () => {
   it("sits in the nav bar beside Search", async () => {
     render(<App />);
     const search = await screen.findByRole("button", { name: /^Search/ });
-    const globe = screen.getByRole("button", { name: "Language" });
-    expect(search.closest("nav, header")).toBe(globe.closest("nav, header"));
+    const language = screen.getByRole("button", { name: "Language" });
+    expect(search.closest("nav, header")).toBe(language.closest("nav, header"));
   });
 });

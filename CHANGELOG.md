@@ -13,6 +13,20 @@ breaking change to any of those bumps the major version.
 
 Nothing yet.
 
+## [1.1.0] - 2026-12-27
+
+### Added
+
+- **Choose which account comes 1st, 2nd and 3rd.** Settings, under Auto-switch, now has a numbered list of
+  your accounts: drag one to its place, or use the arrow keys on its handle. It is there even with
+  auto-switch off. The new Order button on Home goes straight to it, and so does search.
+- If the rule chosen for auto-switch ignores that order, the list says so and offers "My order".
+
+### Changed
+
+- The language button at the top of the window shows 文A instead of a globe.
+- The "My order" rule is described as what it does: it picks the first available account in your list.
+
 ## [1.0.0] - 2026-12-27
 
 The first release of Code Logins, for Windows 10 and 11.
@@ -50,5 +64,6 @@ The first release of Code Logins, for Windows 10 and 11.
 - An update is accepted only when it was signed for the exact version it announces, so an old release
   can't be passed off as a new one.
 
-[Unreleased]: https://github.com/CarllosEduardo07/code-logins/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/CarllosEduardo07/code-logins/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/CarllosEduardo07/code-logins/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/CarllosEduardo07/code-logins/releases/tag/v1.0.0

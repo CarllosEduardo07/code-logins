@@ -78,6 +78,7 @@ export const headline: Messages["headline"] = {
 export const home: Messages["home"] = {
   yourAccounts: "Suas contas",
   otherAccounts: "Suas outras contas",
+  order: { label: "Ordem", tip: "Escolher qual conta é usada em 1º, 2º e 3º lugar" },
   readingUse: "Lendo seu uso recente…",
   lonely: "Com uma conta só, você espera toda vez que ela se esgota. Uma segunda cobre esse intervalo.",
 

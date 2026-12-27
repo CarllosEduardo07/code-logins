@@ -7,9 +7,12 @@ import { common } from "./common";
 
 type Strategy = Settings["strategy"];
 
+/** 1st, 2nd, 3rd, 4th, 11th, 21st. */
+const nth = (n: number) => `${n}${(n % 100 > 10 && n % 100 < 14 ? "" : ["", "st", "nd", "rd"][n % 10]) || "th"}`;
+
 const rules: Record<Strategy, string> = {
   "most-headroom": "your least used account",
-  "next-available": "the next account in your list",
+  "next-available": "the first available account in your list",
   "consume-first": "the account that resets soonest",
 };
 
@@ -42,9 +45,20 @@ export const settings = {
   whichAccount: "Switch to which account?",
   strategies: {
     "most-headroom": { title: "Least used", text: "Best for long work" },
-    "next-available": { title: "My order", text: "The next one in your list" },
+    "next-available": { title: "My order", text: "The first available in your list" },
     "consume-first": { title: "Resets soonest", text: "Uses up what would expire" },
   } satisfies Record<Strategy, { title: string; text: string }>,
+  order: {
+    title: "Order of your accounts",
+    how: "Drag an account to its place, or use the ↑ and ↓ keys on its handle.",
+    nth,
+    move: (name: string, n: number, total: number) => `${name}, ${nth(n)} of ${total}. Press up or down to move it.`,
+    moved: (name: string, n: number, total: number) => `${name} is now ${nth(n)} of ${total}`,
+    followed: "When the account in use reaches the line, auto-switch goes to the first account here that still has something left.",
+    whenOn: "This order counts once auto-switch is on.",
+    ignored: (rule: string) => `The rule chosen now, “${rule}”, ignores this order.`,
+    follow: "Use my order",
+  },
   warnFirst: "Warn me first",
   grace: { "0": "No warning", "60": "1 minute", "300": "5 minutes" },
   stayFor: "Then stay on it for at least",
