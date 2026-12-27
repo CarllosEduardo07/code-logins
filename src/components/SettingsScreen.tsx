@@ -24,6 +24,7 @@ import AboutSection from "./AboutSection";
 import { colourClass } from "./Avatar";
 import { LoadingPane } from "./Loading";
 import Toggle from "./Toggle";
+import AccountOrder from "./settings/AccountOrder";
 import NotchPlace from "./settings/NotchPlace";
 import OtherPlaces from "./settings/OtherPlaces";
 import Segmented, { type SegOption } from "./ui/Segmented";
@@ -111,6 +112,10 @@ interface SettingsScreenProps {
   onWake: (envId: string) => void;
   pendingWake: string | null;
   wakeError: { envId: string; message: string } | null;
+  onReorder: (order: number[]) => Promise<boolean>;
+  /** Opened to show the order of the accounts. */
+  atOrder: boolean;
+  onAtOrder: () => void;
 }
 
 /** Every choice, in plain sentences. Each saves at once and then shows what was really saved. */
@@ -358,6 +363,19 @@ export default function SettingsScreen({
   };
 
 
+  const order = (
+    <AccountOrder
+      accounts={accounts}
+      strategy={strategy.id}
+      auto={settings.autoSwitchEnabled}
+      locked={rest.locked}
+      onReorder={rest.onReorder}
+      onFollow={() => commitField("strategy", "next-available")}
+      arrive={rest.atOrder}
+      onArrived={rest.onAtOrder}
+    />
+  );
+
   return (
     <div className="sets">
       <nav aria-label={t.sections}>
@@ -443,6 +461,7 @@ export default function SettingsScreen({
                   </button>
                 ))}
               </div>
+              {order}
 
               <div style={{ marginTop: 18 }}>
                 {row(
@@ -461,6 +480,7 @@ export default function SettingsScreen({
               </div>
             </>
           )}
+          {!settings.autoSwitchEnabled && order}
           {row(
             "fable",
             t.fable,

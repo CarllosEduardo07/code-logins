@@ -4,7 +4,7 @@ import { common, ofClock } from "./common";
 
 const rules = {
   "most-headroom": "a conta menos usada",
-  "next-available": "a próxima conta da sua lista",
+  "next-available": "a primeira conta disponível da sua lista",
   "consume-first": "a conta que renova primeiro",
 };
 
@@ -43,8 +43,19 @@ export const settings: Messages["settings"] = {
   whichAccount: "Trocar para qual conta?",
   strategies: {
     "most-headroom": { title: "Menos usada", text: "Melhor para trabalhos longos" },
-    "next-available": { title: "Minha ordem", text: "A próxima da sua lista" },
+    "next-available": { title: "Minha ordem", text: "A primeira disponível da lista" },
     "consume-first": { title: "Renova primeiro", text: "Aproveita o que iria expirar" },
+  },
+  order: {
+    title: "Ordem das contas",
+    how: "Arraste uma conta para o lugar dela ou use as teclas ↑ e ↓ na alça.",
+    nth: (n) => `${n}ª`,
+    move: (name, n, total) => `${name}, ${n}ª de ${total}. Use as setas para cima e para baixo para mover.`,
+    moved: (name, n, total) => `${name} agora é a ${n}ª de ${total}`,
+    followed: "Quando a conta em uso chega ao ponto de troca, a troca automática vai para a primeira conta daqui que ainda tem uso.",
+    whenOn: "Esta ordem passa a valer quando a troca automática for ativada.",
+    ignored: (rule) => `A regra escolhida agora, “${rule}”, não segue esta ordem.`,
+    follow: "Usar minha ordem",
   },
   warnFirst: "Avisar antes",
   grace: { "0": "Sem aviso", "60": "1 minuto", "300": "5 minutos" },

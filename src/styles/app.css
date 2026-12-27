@@ -285,6 +285,20 @@ option { background: var(--panel); color: var(--ink); }
 .dg u { flex: 1; max-width: 30px; border-radius: 6px; background: var(--soft); height: 100%; display: flex; align-items: flex-end; overflow: hidden; text-decoration: none; }
 .dg u i { display: block; width: 100%; background: var(--line); background: color-mix(in oklab, var(--mute) 45%, var(--panel)); }
 .dg u.y i { background: var(--ink); }
+.order { margin-top: 26px; }
+.order h3 { margin-bottom: 4px; scroll-margin-top: 14px; outline-offset: 4px; }
+.order ol { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 6px; }
+.order li { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 14px 8px 6px; border-radius: 14px; background: var(--panel); cursor: grab; user-select: none; }
+.order li.locked { cursor: default; }
+.order .moving li { transition: transform 0.18s var(--ease); cursor: grabbing; }
+.order .moving li.held { position: relative; z-index: 1; transition: none; box-shadow: var(--shadow); }
+.order .grip { width: 32px; height: 38px; display: grid; place-items: center; border-radius: 9px; color: var(--mute); cursor: inherit; touch-action: none; }
+.order .grip .i { stroke-width: 3; }
+.order .nth { min-width: 30px; font-weight: 680; font-variant-numeric: tabular-nums; }
+.order .who { flex: 1; min-width: 0; }
+.order .who > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.order > .row { min-height: 38px; justify-content: space-between; margin-bottom: 16px; }
+.order > .row p { max-width: 60ch; }
 .st { display: flex; gap: 18px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); min-height: 62px; }
 .st > div:first-child { flex: 1; min-width: 0; }
 .st p { color: var(--mute); font-size: 13.5px; max-width: 60ch; }

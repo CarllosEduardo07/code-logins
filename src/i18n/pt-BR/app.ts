@@ -6,7 +6,7 @@ const ends = (days: number) => (days <= 0 ? "expira hoje" : days === 1 ? "expira
 
 const picks = {
   "most-headroom": "Escolhe a conta menos usada",
-  "next-available": "Escolhe a próxima da sua lista",
+  "next-available": "Escolhe a primeira disponível da sua lista",
   "consume-first": "Escolhe a que renova primeiro",
 };
 

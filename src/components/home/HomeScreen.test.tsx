@@ -61,6 +61,7 @@ const forecastOf = (segments: ForecastSegment[], over: Partial<Forecast> = {}): 
 function homeActions(): HomeActions {
   return {
     add: vi.fn(),
+    order: vi.fn(),
     open: vi.fn(),
     switchTo: vi.fn(),
     signIn: vi.fn(),
@@ -101,6 +102,19 @@ beforeEach(() => {
   vi.setSystemTime(T0);
 });
 afterEach(() => vi.useRealTimers());
+
+describe("the way to the order of the accounts", () => {
+  it("is one press from Home, once there is an order to choose", () => {
+    const p = props();
+    const { unmount } = render(<HomeScreen {...p} />);
+    fireEvent.click(screen.getByRole("button", { name: "Order" }));
+    expect(p.actions.order).toHaveBeenCalledOnce();
+    unmount();
+
+    render(<HomeScreen {...props({ accounts: [alpha] })} />);
+    expect(screen.queryByRole("button", { name: "Order" })).not.toBeInTheDocument();
+  });
+});
 
 describe("Home's headline and strip", () => {
   it("says how long you are covered and draws who carries it", () => {

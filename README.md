@@ -94,10 +94,11 @@ An independent project, not affiliated with or approved by Anthropic.
 ### What it does
 
 - Shows the account in use, how much of each limit is left and when it resets.
-- Works in Portuguese and English. The globe at the top of the window changes the language, in the panel
+- Works in Portuguese and English. The 文A button at the top of the window changes the language, in the panel
   and the tray too.
 - Switches accounts with one click. Switching automatically before a limit runs out is **off** until
   you turn it on in Settings.
+- Lets you choose which account comes 1st, 2nd and 3rd, by dragging them into order.
 - Keeps your usage history on your computer, with charts.
 - Finds Claude Code on Windows and inside WSL, which keep separate logins.
 

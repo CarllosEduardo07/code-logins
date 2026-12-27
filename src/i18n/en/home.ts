@@ -84,6 +84,7 @@ export const headline = {
 export const home = {
   yourAccounts: "Your accounts",
   otherAccounts: "Your other accounts",
+  order: { label: "Order", tip: "Choose which account is used 1st, 2nd and 3rd" },
   readingUse: "Reading your recent use…",
   lonely: "With one account, you wait each time it runs out. A second one fills that gap.",
 

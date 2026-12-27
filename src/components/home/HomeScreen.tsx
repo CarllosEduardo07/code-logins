@@ -19,6 +19,8 @@ export interface RowError {
 
 export interface HomeActions {
   add: () => void;
+  /** Show the order the accounts are used in. */
+  order: () => void;
   open: (accountNumber: number) => void;
   switchTo: (accountNumber: number) => void;
   signIn: (accountNumber: number) => void;
@@ -121,7 +123,15 @@ export default function HomeScreen(props: HomeScreenProps) {
         <section>
           <div className="oh">
             <h2>{active ? t.home.otherAccounts : t.home.yourAccounts}</h2>
-            <RefreshReading account={active ?? others[0] ?? null} now={now} />
+            <div className="row">
+              {accounts.length > 1 && (
+                <button type="button" className="btn q s" title={t.home.order.tip} onClick={actions.order}>
+                  <Icon name="order" />
+                  {t.home.order.label}
+                </button>
+              )}
+              <RefreshReading account={active ?? others[0] ?? null} now={now} />
+            </div>
           </div>
           <div className="list">
             {others.map((a) => (

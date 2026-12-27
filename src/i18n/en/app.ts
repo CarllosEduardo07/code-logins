@@ -7,7 +7,7 @@ const ends = (days: number) => (days <= 0 ? "ends today" : days === 1 ? "ends to
 
 const picks: Record<Settings["strategy"], string> = {
   "most-headroom": "Picks your least used account",
-  "next-available": "Picks the next one in your list",
+  "next-available": "Picks the first available in your list",
   "consume-first": "Picks the one that resets soonest",
 };
 
